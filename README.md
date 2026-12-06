@@ -1,14 +1,16 @@
 # Sri Lanka Post-Import-Lift Vehicle Fair-Value & Overpricing Auditor (Dec 2026)
 
-[![Live Streamlit App](https://img.shields.io/badge/Streamlit-Live_Auditor_App-FF4B4B?logo=streamlit&logoColor=white)](https://sl-vehicle-auditor.streamlit.app)
+[![Live Azure App](https://img.shields.io/badge/Azure_Container_Apps-Live_Auditor_App-0078D4?logo=microsoftazure&logoColor=white)](https://sl-vehicle-auditor.yellowwave-996b4e5d.eastasia.azurecontainerapps.io)
 [![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset_Corpus-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/SKBJ2003/sri-lanka-vehicles-dec2026)
+[![DagsHub MLOps](https://img.shields.io/badge/DagsHub-MLflow_Experiments-FF6F00?logo=dagshub&logoColor=white)](https://dagshub.com/Skbj2003/sl-vehicle-auditor)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13-3776AB?logo=python&logoColor=white)](requirements.txt)
 
 An end-to-end classical Machine Learning valuation, glassbox explainability, and probabilistic collateral risk auditing system for Sri Lanka's passenger car market (`Dec 2026`), built for **CM3720 — Machine Learning** to navigate secondary-market price dispersion following the lifting of Sri Lanka's 2020–2024 vehicle import moratorium and the 2025/2026 Gazette per-cubic-centimeter (`cc`) excise duty regime.
 
 - **Public GitHub Repository:** https://github.com/Skbj2003/sl-vehicle-auditor
 - **Published Dataset (Hugging Face):** https://huggingface.co/datasets/SKBJ2003/sri-lanka-vehicles-dec2026 (see [`DATASET_CARD.md`](DATASET_CARD.md))
-- **Live Deployed Web Application:** `https://sl-vehicle-auditor.streamlit.app` *(update with exact Streamlit Community Cloud URL after 1-click deploy)*
+- **Live Deployed Web Application (Azure Container Apps):** https://sl-vehicle-auditor.yellowwave-996b4e5d.eastasia.azurecontainerapps.io
+- **DagsHub MLOps & Experiment Tracking:** https://dagshub.com/Skbj2003/sl-vehicle-auditor
 
 ---
 
