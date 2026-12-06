@@ -29,73 +29,73 @@
     "NGBoost_Probabilistic": {
       "log_r2": 0.96,
       "log_rmse": 0.185,
-      "mae_lkr": 1927043.0,
-      "rmse_lkr": 6260552.0,
-      "mape_pct": 11.35,
-      "median_ape_pct": 6.14
+      "mae_lkr": 1931948.0,
+      "rmse_lkr": 6285210.0,
+      "mape_pct": 11.34,
+      "median_ape_pct": 6.17
     },
     "EBM_NGBoost_Blend": {
       "log_r2": 0.9596,
       "log_rmse": 0.1858,
-      "mae_lkr": 2104120.0,
-      "rmse_lkr": 7391474.0,
+      "mae_lkr": 2105350.0,
+      "rmse_lkr": 7401752.0,
       "mape_pct": 11.48,
-      "median_ape_pct": 6.48
+      "median_ape_pct": 6.47
     }
   },
   "ngboost_calibration": {
-    "raw_80pct_coverage": 71.43,
-    "conformal_scale_factor": 1.225,
+    "raw_80pct_coverage": 71.2,
+    "conformal_scale_factor": 1.2304,
     "calibrated_80pct_coverage": 80.0,
-    "leasing_15th_pct_floor_empirical_breach": 14.41,
-    "blend_conformal_scale_factor": 1.2888,
+    "leasing_15th_pct_floor_empirical_breach": 14.39,
+    "blend_conformal_scale_factor": 1.2912,
     "blend_calibrated_80pct_coverage": 80.0,
-    "blend_leasing_15th_pct_floor_empirical_breach": 14.93,
+    "blend_leasing_15th_pct_floor_empirical_breach": 14.68,
     "reliability_curve": [
       {
         "nominal_pct": 10.0,
-        "raw_empirical_pct": 8.01,
-        "calibrated_empirical_pct": 9.85
+        "raw_empirical_pct": 8.18,
+        "calibrated_empirical_pct": 10.14
       },
       {
         "nominal_pct": 20.0,
-        "raw_empirical_pct": 16.34,
-        "calibrated_empirical_pct": 19.69
+        "raw_empirical_pct": 16.48,
+        "calibrated_empirical_pct": 19.97
       },
       {
         "nominal_pct": 30.0,
-        "raw_empirical_pct": 24.64,
-        "calibrated_empirical_pct": 30.28
+        "raw_empirical_pct": 24.84,
+        "calibrated_empirical_pct": 30.34
       },
       {
         "nominal_pct": 40.0,
-        "raw_empirical_pct": 33.69,
-        "calibrated_empirical_pct": 41.15
+        "raw_empirical_pct": 33.72,
+        "calibrated_empirical_pct": 41.27
       },
       {
         "nominal_pct": 50.0,
-        "raw_empirical_pct": 42.89,
-        "calibrated_empirical_pct": 50.94
+        "raw_empirical_pct": 42.86,
+        "calibrated_empirical_pct": 51.34
       },
       {
         "nominal_pct": 60.0,
-        "raw_empirical_pct": 51.78,
-        "calibrated_empirical_pct": 61.19
+        "raw_empirical_pct": 51.97,
+        "calibrated_empirical_pct": 61.5
       },
       {
         "nominal_pct": 70.0,
-        "raw_empirical_pct": 61.54,
-        "calibrated_empirical_pct": 71.06
+        "raw_empirical_pct": 61.52,
+        "calibrated_empirical_pct": 71.0
       },
       {
         "nominal_pct": 80.0,
-        "raw_empirical_pct": 71.43,
+        "raw_empirical_pct": 71.2,
         "calibrated_empirical_pct": 80.0
       },
       {
         "nominal_pct": 90.0,
-        "raw_empirical_pct": 81.77,
-        "calibrated_empirical_pct": 88.3
+        "raw_empirical_pct": 81.71,
+        "calibrated_empirical_pct": 88.52
       }
     ]
   }
