@@ -1,0 +1,76 @@
+{
+  "comparison_mode": "reference_baseline_self_check",
+  "reference_rows": 9023,
+  "current_rows": 9023,
+  "psi_threshold": 0.2,
+  "ks_alpha": 0.01,
+  "min_drifted_features": 2,
+  "drifted_feature_count": 0,
+  "drifted_features": [],
+  "drift_detected": false,
+  "retraining_recommended": false,
+  "numeric_features": {
+    "year": {
+      "psi": 0.0,
+      "ks_statistic": 0.0,
+      "ks_p_value": 1.0,
+      "ref_median": 2019.0,
+      "cur_median": 2019.0,
+      "drifted": false
+    },
+    "vehicle_age": {
+      "psi": 0.0,
+      "ks_statistic": 0.0,
+      "ks_p_value": 1.0,
+      "ref_median": 7.0,
+      "cur_median": 7.0,
+      "drifted": false
+    },
+    "engine_cc": {
+      "psi": 0.0,
+      "ks_statistic": 0.0,
+      "ks_p_value": 1.0,
+      "ref_median": 1300.0,
+      "cur_median": 1300.0,
+      "drifted": false
+    },
+    "mileage_km": {
+      "psi": 0.0,
+      "ks_statistic": 0.0,
+      "ks_p_value": 1.0,
+      "ref_median": 50000.0,
+      "cur_median": 50000.0,
+      "drifted": false
+    },
+    "est_excise_floor_log": {
+      "psi": 0.0,
+      "ks_statistic": 0.0,
+      "ks_p_value": 1.0,
+      "ref_median": 15.43,
+      "cur_median": 15.43,
+      "drifted": false
+    },
+    "price_lkr": {
+      "psi": 0.0,
+      "ks_statistic": 0.0,
+      "ks_p_value": 1.0,
+      "ref_median": 9150000.0,
+      "cur_median": 9150000.0,
+      "drifted": false
+    }
+  },
+  "categorical_features": {
+    "condition": {
+      "psi": 0.0,
+      "drifted": false
+    },
+    "fuel": {
+      "psi": 0.0,
+      "drifted": false
+    },
+    "transmission": {
+      "psi": 0.0,
+      "drifted": false
+    }
+  }
+}
