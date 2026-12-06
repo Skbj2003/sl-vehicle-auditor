@@ -459,6 +459,50 @@ def save_publication_figures(
     plt.close(fig)
 
 
+def log_to_dagshub_mlflow(metrics):
+    tracking_uri = os.environ.get("MLFLOW_TRACKING_URI")
+    if not tracking_uri:
+        return
+    try:
+        import mlflow
+    except ImportError:
+        print("mlflow not installed; skipping DagsHub experiment logging.")
+        return
+
+    mlflow.set_tracking_uri(tracking_uri)
+    mlflow.set_experiment(os.environ.get("MLFLOW_EXPERIMENT_NAME", "sl-vehicle-auditor"))
+    with mlflow.start_run(run_name="ebm_ngboost_5fold_cv"):
+        mlflow.log_params(
+            {
+                "cv_folds": 5,
+                "ebm_outer_bags": 6,
+                "ebm_max_bins": 256,
+                "ebm_lr": 0.05,
+                "ngb_n_estimators": 450,
+                "ngb_lr": 0.03,
+                "ngb_base_depth": 5,
+                "ngb_minibatch_frac": 0.8,
+            }
+        )
+        for model_name, vals in metrics["models"].items():
+            for k, v in vals.items():
+                mlflow.log_metric(f"{model_name}_{k}", float(v))
+        cal = metrics["ngboost_calibration"]
+        for k in (
+            "raw_80pct_coverage",
+            "conformal_scale_factor",
+            "calibrated_80pct_coverage",
+            "leasing_15th_pct_floor_empirical_breach",
+            "blend_conformal_scale_factor",
+            "blend_calibrated_80pct_coverage",
+            "blend_leasing_15th_pct_floor_empirical_breach",
+        ):
+            mlflow.log_metric(f"cal_{k}", float(cal[k]))
+        mlflow.log_artifacts(MODELS_DIR, artifact_path="models")
+        mlflow.log_artifacts(FIGURES_DIR, artifact_path="figures")
+    print(f"Logged experiment metrics and artifacts to MLflow ({tracking_uri})")
+
+
 def main():
     df_raw = pd.read_csv(CLEAN_CSV)
     y_lkr = df_raw["price_lkr"].values.astype(float)
@@ -768,6 +812,7 @@ def main():
         f"Verdict: {sample_check['verdict']} (Z={sample_check['z_score']:+.2f})"
     )
     print(f"Saved all production artifacts to ./{MODELS_DIR}/ and ./{FIGURES_DIR}/")
+    log_to_dagshub_mlflow(metrics)
 
 
 if __name__ == "__main__":
