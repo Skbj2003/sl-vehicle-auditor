@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   test-and-monitor:
     runs-on: ubuntu-latest
@@ -43,6 +47,16 @@ jobs:
           curl -fsS http://localhost:8501/_stcore/health | grep -q "ok"
           docker rm -f auditor_smoke
 
+      - name: Push container image to GitHub Container Registry
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          IMAGE_LOWER=$(echo "ghcr.io/${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+          docker tag sl-vehicle-auditor:${{ github.sha }} "${IMAGE_LOWER}:latest"
+          docker tag sl-vehicle-auditor:${{ github.sha }} "${IMAGE_LOWER}:${{ github.sha }}"
+          docker push "${IMAGE_LOWER}:latest"
+          docker push "${IMAGE_LOWER}:${{ github.sha }}"
+
   deploy-azure:
     needs: test-and-monitor
     if: github.ref == 'refs/heads/main' && github.event_name == 'push' && secrets.AZURE_CREDENTIALS != ''
@@ -63,7 +77,10 @@ jobs:
           AZURE_ACA_APP: ${{ secrets.AZURE_ACA_APP }}
         run: |
           ACR_LOGIN_SERVER=$(az acr show --name "$AZURE_ACR_NAME" --query loginServer -o tsv)
-          az acr build --registry "$AZURE_ACR_NAME" --image "sl-vehicle-auditor:${{ github.sha }}" --image "sl-vehicle-auditor:latest" .
+          az acr login --name "$AZURE_ACR_NAME"
+          docker build -t "${ACR_LOGIN_SERVER}/sl-vehicle-auditor:${{ github.sha }}" -t "${ACR_LOGIN_SERVER}/sl-vehicle-auditor:latest" .
+          docker push "${ACR_LOGIN_SERVER}/sl-vehicle-auditor:${{ github.sha }}"
+          docker push "${ACR_LOGIN_SERVER}/sl-vehicle-auditor:latest"
           az containerapp update \
             --name "$AZURE_ACA_APP" \
             --resource-group "$AZURE_RESOURCE_GROUP" \
