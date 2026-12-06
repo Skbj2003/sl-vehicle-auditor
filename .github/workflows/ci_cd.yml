@@ -1,0 +1,70 @@
+name: CI/CD — Test, Drift Check, Docker & Azure Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest pyyaml mlflow
+
+      - name: Verify data integrity, features, inference & drift detector
+        run: |
+          pytest -v tests/
+          python monitoring/drift_detector.py
+
+      - name: Build and smoke-test Docker container
+        run: |
+          docker build -t sl-vehicle-auditor:${{ github.sha }} .
+          docker run -d --name auditor_smoke -p 8501:8501 sl-vehicle-auditor:${{ github.sha }}
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8501/_stcore/health | grep -q "ok"; then
+              echo "Container healthcheck passed"
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://localhost:8501/_stcore/health | grep -q "ok"
+          docker rm -f auditor_smoke
+
+  deploy-azure:
+    needs: test-and-monitor
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && secrets.AZURE_CREDENTIALS != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Build & Push to Azure Container Registry and Update Container App
+        env:
+          AZURE_RESOURCE_GROUP: ${{ secrets.AZURE_RESOURCE_GROUP }}
+          AZURE_ACR_NAME: ${{ secrets.AZURE_ACR_NAME }}
+          AZURE_ACA_APP: ${{ secrets.AZURE_ACA_APP }}
+        run: |
+          ACR_LOGIN_SERVER=$(az acr show --name "$AZURE_ACR_NAME" --query loginServer -o tsv)
+          az acr build --registry "$AZURE_ACR_NAME" --image "sl-vehicle-auditor:${{ github.sha }}" --image "sl-vehicle-auditor:latest" .
+          az containerapp update \
+            --name "$AZURE_ACA_APP" \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --image "${ACR_LOGIN_SERVER}/sl-vehicle-auditor:${{ github.sha }}"

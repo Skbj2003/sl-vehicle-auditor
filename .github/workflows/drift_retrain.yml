@@ -1,0 +1,57 @@
+name: Drift Monitoring & Automated Model Retraining (DagsHub + Azure)
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      force_retrain:
+        description: "Force model retraining even if no data drift is detected"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  check-drift-and-retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest pyyaml mlflow
+
+      - name: Run PSI & KS-Test Data Drift Audit
+        id: drift
+        run: |
+          python monitoring/drift_detector.py
+
+      - name: Retrain EBM + NGBoost & Log to DagsHub MLflow
+        if: steps.drift.outputs.drift_detected == 'true' || inputs.force_retrain == 'true'
+        env:
+          MLFLOW_TRACKING_URI: ${{ secrets.DAGSHUB_MLFLOW_URI }}
+          MLFLOW_TRACKING_USERNAME: ${{ secrets.DAGSHUB_USERNAME }}
+          MLFLOW_TRACKING_PASSWORD: ${{ secrets.DAGSHUB_TOKEN }}
+        run: |
+          python verify_and_clean.py
+          python train_models.py
+          pytest -v tests/
+
+      - name: Commit Retrained Models & Drift Report
+        if: steps.drift.outputs.drift_detected == 'true' || inputs.force_retrain == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add models/ reports/figures/ data/ monitoring/drift_report.json
+          git diff --staged --quiet || git commit -m "chore(mlops): auto-retrain EBM+NGBoost after drift detection"
+          git push
