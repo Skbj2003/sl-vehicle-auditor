@@ -2,7 +2,7 @@
 set -euo pipefail
 
 RESOURCE_GROUP="${AZURE_RESOURCE_GROUP:-rg-sl-vehicle-auditor}"
-LOCATION="${AZURE_LOCATION:-eastus}"
+LOCATION="${AZURE_LOCATION:-eastasia}"
 ACR_NAME="${AZURE_ACR_NAME:-acrslauditor2026}"
 ENV_NAME="${AZURE_ACA_ENV:-env-sl-auditor}"
 APP_NAME="${AZURE_ACA_APP:-sl-vehicle-auditor}"
