@@ -1,0 +1,172 @@
+{
+  "input_file": "data/sl_vehicles_raw_10k_dec2026.csv",
+  "total_raw_rows": 11548,
+  "raw_passenger_cars": 10554,
+  "verified_clean_rows": 9023,
+  "quarantined_rows": 2525,
+  "car_retention_rate_pct": 85.49,
+  "quarantine_breakdown": {
+    "DUPLICATE_VEHICLE_LISTING": 1308,
+    "EXCLUDED_VANS_INCOMPLETE_SCHEMA": 994,
+    "OUT_OF_RANGE_YEAR_VINTAGE_OR_PREORDER": 87,
+    "OUT_OF_MARKET_PRICE_BOUNDS_OR_EXOTIC": 35,
+    "IMPOSSIBLE_ICE_ENGINE_CC": 33,
+    "NON_PASSENGER_COMMERCIAL_OR_QUADRICYCLE": 20,
+    "EXTREME_COHORT_PRICE_TYPO": 20,
+    "POST_2022_BELOW_IMPORT_TAX_FLOOR": 16,
+    "IMPOSSIBLE_MILEAGE": 10,
+    "POST_2022_EV_BELOW_TAX_FLOOR": 2
+  },
+  "deterministic_repairs": {
+    "ev_engine_cc_normalized": 108,
+    "brand_new_condition_repaired": 30,
+    "import_condition_mapped": 688,
+    "missing_body_imputed_by_model": 647,
+    "mojibake_body_normalized": 92
+  },
+  "verified_numeric_bounds": {
+    "price_lkr_min": 600000,
+    "price_lkr_median": 9150000,
+    "price_lkr_max": 250000000,
+    "year_min": 1980,
+    "year_max": 2026,
+    "mileage_km_median": 50000.0
+  },
+  "manual_spot_check_urls": [
+    {
+      "title": "Toyota Land Cruiser Prado LC300zx soft Close D 2024",
+      "price_lkr": 135000000,
+      "year": 2024,
+      "condition": "Brand New",
+      "mileage_km": 0.0,
+      "engine_cc": 3000.0,
+      "url": "https://ikman.lk/en/ad/toyota-land-cruiser-prado-lc300zx-soft-close-d-2024-for-sale-colombo-1"
+    },
+    {
+      "title": "Toyota Yaris G LED Limited 2023",
+      "price_lkr": 10975000,
+      "year": 2023,
+      "condition": "Reconditioned",
+      "mileage_km": 22000.0,
+      "engine_cc": 1000.0,
+      "url": "https://ikman.lk/en/ad/toyota-yaris-g-led-limited-2023-for-sale-gampaha"
+    },
+    {
+      "title": "Subaru Forester XT 2015",
+      "price_lkr": 12500000,
+      "year": 2015,
+      "condition": "Used",
+      "mileage_km": 160000.0,
+      "engine_cc": 2000.0,
+      "url": "https://ikman.lk/en/ad/subaru-forester-xt-2015-for-sale-gampaha-1"
+    },
+    {
+      "title": "Honda N-Box 2018",
+      "price_lkr": 6889000,
+      "year": 2018,
+      "condition": "Used",
+      "mileage_km": 35000.0,
+      "engine_cc": 660.0,
+      "url": "https://ikman.lk/en/ad/honda-n-box-2018-for-sale-colombo-12"
+    },
+    {
+      "title": "Daihatsu Mira G SA3 GRADE 2025",
+      "price_lkr": 7590000,
+      "year": 2025,
+      "condition": "Reconditioned",
+      "mileage_km": 10.0,
+      "engine_cc": 650.0,
+      "url": "https://ikman.lk/en/ad/daihatsu-mira-g-sa3-grade-2025-for-sale-kalutara"
+    },
+    {
+      "title": "Toyota Raize Z GRADE 4WAY 2020",
+      "price_lkr": 10390000,
+      "year": 2020,
+      "condition": "Used",
+      "mileage_km": 48000.0,
+      "engine_cc": 1000.0,
+      "url": "https://ikman.lk/en/ad/toyota-raize-z-grade-4way-2020-for-sale-colombo-9"
+    },
+    {
+      "title": "Suzuki Wagon R 2018",
+      "price_lkr": 6700000,
+      "year": 2018,
+      "condition": "Used",
+      "mileage_km": 78000.0,
+      "engine_cc": 650.0,
+      "url": "https://ikman.lk/en/ad/suzuki-wagon-r-2018-for-sale-kalutara-19"
+    },
+    {
+      "title": "Hyundai Tucson 2012",
+      "price_lkr": 8375000,
+      "year": 2012,
+      "condition": "Used",
+      "mileage_km": 195846.0,
+      "engine_cc": 2000.0,
+      "url": "https://ikman.lk/en/ad/hyundai-tucson-2012-for-sale-colombo-599"
+    },
+    {
+      "title": "Toyota Vitz New face 2018",
+      "price_lkr": 7990000,
+      "year": 2018,
+      "condition": "Used",
+      "mileage_km": 125000.0,
+      "engine_cc": 1000.0,
+      "url": "https://ikman.lk/en/ad/toyota-vitz-new-face-2018-for-sale-gampaha-7"
+    },
+    {
+      "title": "Toyota Raize BODY KIT HYBRID 4WAY 2026",
+      "price_lkr": 14390000,
+      "year": 2026,
+      "condition": "Brand New",
+      "mileage_km": 10.0,
+      "engine_cc": 1200.0,
+      "url": "https://ikman.lk/en/ad/toyota-raize-body-kit-hybrid-4way-2026-for-sale-colombo-3"
+    },
+    {
+      "title": "Nissan X-Trail 2016",
+      "price_lkr": 9300000,
+      "year": 2016,
+      "condition": "Used",
+      "mileage_km": 145000.0,
+      "engine_cc": 2000.0,
+      "url": "https://ikman.lk/en/ad/nissan-x-trail-2016-for-sale-colombo-1063"
+    },
+    {
+      "title": "Mitsubishi eK Wagon GL 1984",
+      "price_lkr": 950000,
+      "year": 1984,
+      "condition": "Used",
+      "mileage_km": 83474.0,
+      "engine_cc": 1400.0,
+      "url": "https://ikman.lk/en/ad/mitsubishi-ek-wagon-gl-modal-1984-for-sale-gampaha"
+    },
+    {
+      "title": "Toyota Passo xl 2023",
+      "price_lkr": 8400000,
+      "year": 2023,
+      "condition": "Reconditioned",
+      "mileage_km": 12000.0,
+      "engine_cc": 1000.0,
+      "url": "https://ikman.lk/en/ad/toyota-passo-xl-2023-for-sale-colombo-36"
+    },
+    {
+      "title": "Perodua Viva Elite 2010",
+      "price_lkr": 4600000,
+      "year": 2010,
+      "condition": "Used",
+      "mileage_km": 15149.0,
+      "engine_cc": 1000.0,
+      "url": "https://ikman.lk/en/ad/perodua-viva-elite-2010-for-sale-colombo-1475"
+    },
+    {
+      "title": "Toyota Aqua G Grade 2012",
+      "price_lkr": 7150000,
+      "year": 2012,
+      "condition": "Used",
+      "mileage_km": 145000.0,
+      "engine_cc": 1499.0,
+      "url": "https://ikman.lk/en/ad/toyota-aqua-g-grade-2012-for-sale-gampaha-706"
+    }
+  ]
+}
