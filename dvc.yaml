@@ -1,0 +1,47 @@
+stages:
+  verify_and_clean:
+    cmd: python verify_and_clean.py
+    deps:
+      - verify_and_clean.py
+      - data/sl_vehicles_raw_10k_dec2026.csv
+    outs:
+      - data/sl_cars_verified_clean.csv
+      - data/sl_cars_quarantined_audit.csv
+    metrics:
+      - data/data_quality_report.json:
+          cache: false
+
+  train_models:
+    cmd: python train_models.py
+    deps:
+      - train_models.py
+      - src/features.py
+      - data/sl_cars_verified_clean.csv
+    params:
+      - train
+    outs:
+      - models/preprocessor.pkl
+      - models/ebm_auditor.pkl
+      - models/ngboost_auditor.pkl
+      - models/lookup_metadata.json
+      - models/market_audit_oof.csv
+    metrics:
+      - models/metrics_summary.json:
+          cache: false
+    plots:
+      - reports/figures/fig1_model_cv_comparison.png
+      - reports/figures/fig2_ngboost_calibration_scatter.png
+      - reports/figures/fig3_ebm_glassbox_explanations.png
+      - reports/figures/fig4_market_overpricing_zscore.png
+
+  drift_audit:
+    cmd: python monitoring/drift_detector.py
+    deps:
+      - monitoring/drift_detector.py
+      - src/features.py
+      - data/sl_cars_verified_clean.csv
+    params:
+      - monitoring
+    metrics:
+      - monitoring/drift_report.json:
+          cache: false

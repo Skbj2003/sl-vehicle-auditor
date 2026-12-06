@@ -1,0 +1,41 @@
+data:
+  raw_csv: data/sl_vehicles_raw_10k_dec2026.csv
+  clean_csv: data/sl_cars_verified_clean.csv
+  quarantine_csv: data/sl_cars_quarantined_audit.csv
+  report_json: data/data_quality_report.json
+  year_min: 1980
+  year_max: 2026
+  price_min_lkr: 600000
+  price_max_lkr: 250000000
+  mileage_max_km: 500000
+
+train:
+  cv_folds: 5
+  random_state: 42
+  ridge_alpha: 10.0
+  dt_max_depth: 12
+  dt_min_samples_leaf: 10
+  ebm_outer_bags: 6
+  ebm_max_bins: 256
+  ebm_learning_rate: 0.05
+  ngb_n_estimators: 450
+  ngb_learning_rate: 0.03
+  ngb_base_depth: 5
+  ngb_minibatch_frac: 0.8
+  conformal_alpha: 0.20
+
+monitoring:
+  psi_threshold: 0.20
+  ks_alpha: 0.01
+  min_drifted_features: 2
+  numeric_features:
+    - year
+    - vehicle_age
+    - engine_cc
+    - mileage_km
+    - est_excise_floor_log
+    - price_lkr
+  categorical_features:
+    - condition
+    - fuel
+    - transmission
