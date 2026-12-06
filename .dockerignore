@@ -1,0 +1,12 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+.mplconfig/
+submission/
+reports/
+scrape_ikman_10k.py
+scrape_ikman_cars.py
+data/sl_cars_raw_dec2026.csv
+data/ikman_10k_urls.json
+data/ikman_10k_checked.txt
