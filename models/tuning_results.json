@@ -1,0 +1,118 @@
+{
+  "ridge": [
+    {
+      "log_r2": 0.9171,
+      "log_rmse": 0.2662,
+      "mae_lkr": 3521634.0,
+      "rmse_lkr": 9866852.0,
+      "mape_pct": 19.22,
+      "median_ape_pct": 13.09,
+      "config": "alpha=0.1"
+    },
+    {
+      "log_r2": 0.9172,
+      "log_rmse": 0.2661,
+      "mae_lkr": 3525605.0,
+      "rmse_lkr": 9878769.0,
+      "mape_pct": 19.22,
+      "median_ape_pct": 13.09,
+      "config": "alpha=1.0"
+    },
+    {
+      "log_r2": 0.9169,
+      "log_rmse": 0.2664,
+      "mae_lkr": 3546168.0,
+      "rmse_lkr": 9938514.0,
+      "mape_pct": 19.28,
+      "median_ape_pct": 13.26,
+      "config": "alpha=10.0"
+    },
+    {
+      "log_r2": 0.9157,
+      "log_rmse": 0.2684,
+      "mae_lkr": 3614136.0,
+      "rmse_lkr": 10164690.0,
+      "mape_pct": 19.46,
+      "median_ape_pct": 13.47,
+      "config": "alpha=100.0"
+    }
+  ],
+  "decision_tree": [
+    {
+      "log_r2": 0.8997,
+      "log_rmse": 0.2927,
+      "mae_lkr": 3407339.0,
+      "rmse_lkr": 9968077.0,
+      "mape_pct": 19.63,
+      "median_ape_pct": 12.35,
+      "config": "max_depth=6, min_samples_leaf=20"
+    },
+    {
+      "log_r2": 0.938,
+      "log_rmse": 0.2302,
+      "mae_lkr": 2393842.0,
+      "rmse_lkr": 8115984.0,
+      "mape_pct": 14.02,
+      "median_ape_pct": 6.81,
+      "config": "max_depth=12, min_samples_leaf=10"
+    },
+    {
+      "log_r2": 0.9278,
+      "log_rmse": 0.2483,
+      "mae_lkr": 2367233.0,
+      "rmse_lkr": 8178880.0,
+      "mape_pct": 14.5,
+      "median_ape_pct": 6.1,
+      "config": "max_depth=20, min_samples_leaf=2"
+    }
+  ],
+  "ebm": [
+    {
+      "log_r2": 0.9353,
+      "log_rmse": 0.2351,
+      "mae_lkr": 2944523.0,
+      "rmse_lkr": 10709647.0,
+      "mape_pct": 15.27,
+      "median_ape_pct": 9.14,
+      "config": "interactions=0 (1D main effects), outer_bags=4, lr=0.05"
+    },
+    {
+      "log_r2": 0.945,
+      "log_rmse": 0.2168,
+      "mae_lkr": 2722528.0,
+      "rmse_lkr": 9941520.0,
+      "mape_pct": 13.95,
+      "median_ape_pct": 8.27,
+      "config": "interactions=8 domain pairs, outer_bags=6, max_bins=256, lr=0.05 (Selected)"
+    }
+  ],
+  "ngboost": [
+    {
+      "log_r2": 0.953,
+      "log_rmse": 0.2003,
+      "mae_lkr": 2312192.0,
+      "rmse_lkr": 7162895.0,
+      "mape_pct": 12.82,
+      "median_ape_pct": 7.39,
+      "config": "base_depth=3, n_estimators=300, lr=0.05"
+    },
+    {
+      "log_r2": 0.9575,
+      "log_rmse": 0.1907,
+      "mae_lkr": 2063928.0,
+      "rmse_lkr": 6486398.0,
+      "mape_pct": 11.97,
+      "median_ape_pct": 6.67,
+      "config": "base_depth=4, n_estimators=350, lr=0.04"
+    },
+    {
+      "log_r2": 0.96,
+      "log_rmse": 0.185,
+      "mae_lkr": 1927043.0,
+      "rmse_lkr": 6260552.0,
+      "mape_pct": 11.35,
+      "median_ape_pct": 6.14,
+      "config": "base_depth=5, n_estimators=450, lr=0.03, minibatch=0.8 (Selected)"
+    }
+  ]
+}

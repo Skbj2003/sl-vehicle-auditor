@@ -1,0 +1,102 @@
+{
+  "dataset_rows": 9023,
+  "cv_folds": 5,
+  "models": {
+    "Ridge_Baseline": {
+      "log_r2": 0.9169,
+      "log_rmse": 0.2664,
+      "mae_lkr": 3546168.0,
+      "rmse_lkr": 9938514.0,
+      "mape_pct": 19.28,
+      "median_ape_pct": 13.26
+    },
+    "DecisionTree_Baseline": {
+      "log_r2": 0.938,
+      "log_rmse": 0.2302,
+      "mae_lkr": 2393842.0,
+      "rmse_lkr": 8115984.0,
+      "mape_pct": 14.02,
+      "median_ape_pct": 6.81
+    },
+    "EBM_Glassbox": {
+      "log_r2": 0.945,
+      "log_rmse": 0.2168,
+      "mae_lkr": 2722528.0,
+      "rmse_lkr": 9941520.0,
+      "mape_pct": 13.95,
+      "median_ape_pct": 8.27
+    },
+    "NGBoost_Probabilistic": {
+      "log_r2": 0.96,
+      "log_rmse": 0.185,
+      "mae_lkr": 1927043.0,
+      "rmse_lkr": 6260552.0,
+      "mape_pct": 11.35,
+      "median_ape_pct": 6.14
+    },
+    "EBM_NGBoost_Blend": {
+      "log_r2": 0.9596,
+      "log_rmse": 0.1858,
+      "mae_lkr": 2104120.0,
+      "rmse_lkr": 7391474.0,
+      "mape_pct": 11.48,
+      "median_ape_pct": 6.48
+    }
+  },
+  "ngboost_calibration": {
+    "raw_80pct_coverage": 71.43,
+    "conformal_scale_factor": 1.225,
+    "calibrated_80pct_coverage": 80.0,
+    "leasing_15th_pct_floor_empirical_breach": 14.41,
+    "blend_conformal_scale_factor": 1.2888,
+    "blend_calibrated_80pct_coverage": 80.0,
+    "blend_leasing_15th_pct_floor_empirical_breach": 14.93,
+    "reliability_curve": [
+      {
+        "nominal_pct": 10.0,
+        "raw_empirical_pct": 8.01,
+        "calibrated_empirical_pct": 9.85
+      },
+      {
+        "nominal_pct": 20.0,
+        "raw_empirical_pct": 16.34,
+        "calibrated_empirical_pct": 19.69
+      },
+      {
+        "nominal_pct": 30.0,
+        "raw_empirical_pct": 24.64,
+        "calibrated_empirical_pct": 30.28
+      },
+      {
+        "nominal_pct": 40.0,
+        "raw_empirical_pct": 33.69,
+        "calibrated_empirical_pct": 41.15
+      },
+      {
+        "nominal_pct": 50.0,
+        "raw_empirical_pct": 42.89,
+        "calibrated_empirical_pct": 50.94
+      },
+      {
+        "nominal_pct": 60.0,
+        "raw_empirical_pct": 51.78,
+        "calibrated_empirical_pct": 61.19
+      },
+      {
+        "nominal_pct": 70.0,
+        "raw_empirical_pct": 61.54,
+        "calibrated_empirical_pct": 71.06
+      },
+      {
+        "nominal_pct": 80.0,
+        "raw_empirical_pct": 71.43,
+        "calibrated_empirical_pct": 80.0
+      },
+      {
+        "nominal_pct": 90.0,
+        "raw_empirical_pct": 81.77,
+        "calibrated_empirical_pct": 88.3
+      }
+    ]
+  }
+}
