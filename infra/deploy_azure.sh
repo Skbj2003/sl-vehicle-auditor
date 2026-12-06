@@ -8,6 +8,10 @@ ENV_NAME="${AZURE_ACA_ENV:-env-sl-auditor}"
 APP_NAME="${AZURE_ACA_APP:-sl-vehicle-auditor}"
 IMAGE_TAG="${IMAGE_TAG:-latest}"
 
+az provider register --namespace Microsoft.ContainerRegistry --wait
+az provider register --namespace Microsoft.App --wait
+az provider register --namespace Microsoft.OperationalInsights --wait
+
 az group create --name "$RESOURCE_GROUP" --location "$LOCATION"
 
 az acr create \
